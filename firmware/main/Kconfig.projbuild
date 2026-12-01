@@ -1,0 +1,8 @@
+menu "DhwaniCam"
+    config DHWANI_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "your-ssid"
+    config DHWANI_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "your-password"
+endmenu

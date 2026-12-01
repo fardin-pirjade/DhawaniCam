@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+# ESP-IDF
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+# KiCad local state and backups
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.bak
+# OS
+.DS_Store
+Thumbs.db

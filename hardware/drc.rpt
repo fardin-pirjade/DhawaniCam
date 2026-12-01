@@ -1,0 +1,265 @@
+** Drc report for dhwanicam.kicad_pcb **
+** Created on 2026-11-16 16:03:53 **
+
+** Found 84 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(129.5000 mm, 210.2000 mm): Reference 'U1'
+    @(128.2918 mm, 209.1179 mm): Reference 'R7'
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.5811 mm, 137.4151 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(102.5849 mm, 38.5811 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(157.4151 mm, 181.4189 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(102.5000 mm, 212.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(201.4189 mm, 82.5849 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(157.5000 mm, 208.5000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(190.9191 mm, 79.2923 mm): Footprint C110
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(166.7000 mm, 77.0700 mm): Footprint MK9
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(153.5000 mm, 143.3700 mm): Footprint MK15
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(59.7000 mm, 115.5700 mm): Footprint MK5
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(114.3000 mm, 155.4700 mm): Footprint MK8
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(130.0000 mm, 192.0000 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(102.1191 mm, 101.7923 mm): Footprint C103
+[lib_footprint_issues]: The current configuration does not include the library 'Package_CSP'.
+    Local override; Severity: warning
+    @(92.6750 mm, 105.9375 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(155.5000 mm, 164.0700 mm): Footprint MK16
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(127.0000 mm, 202.0000 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the library 'Package_CSP'.
+    Local override; Severity: warning
+    @(167.5000 mm, 109.4625 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(184.1000 mm, 120.4700 mm): Footprint MK13
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(87.9191 mm, 78.5923 mm): Footprint C101
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(108.0000 mm, 207.5000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(95.5000 mm, 167.1700 mm): Footprint MK7
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(167.7297 mm, 115.1267 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(134.0000 mm, 194.0000 mm): Footprint U5
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_USB'.
+    Local override; Severity: warning
+    @(102.1000 mm, 200.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(114.0000 mm, 194.0000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(137.1000 mm, 49.7700 mm): Footprint MK11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(87.3972 mm, 104.0170 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(160.5000 mm, 112.5700 mm): Footprint MK12
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(118.0000 mm, 213.0000 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the library 'RF_Module'.
+    Local override; Severity: warning
+    @(140.0000 mm, 221.6000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(108.0000 mm, 192.5000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(197.9191 mm, 144.0924 mm): Footprint C114
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(98.6191 mm, 171.5924 mm): Footprint C107
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(161.9097 mm, 107.2780 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(122.0000 mm, 188.0000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(173.1677 mm, 108.9968 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(158.3293 mm, 107.6005 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(124.3859 mm, 218.8145 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(79.3000 mm, 122.9700 mm): Footprint MK6
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(62.8191 mm, 119.9924 mm): Footprint C105
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(122.0000 mm, 200.0000 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(123.3484 mm, 223.4964 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(187.8000 mm, 74.8700 mm): Footprint MK10
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(126.8191 mm, 70.5923 mm): Footprint C104
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(123.7000 mm, 66.1700 mm): Footprint MK4
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(140.2191 mm, 54.1923 mm): Footprint C111
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(88.2191 mm, 59.1923 mm): Footprint C102
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(155.0000 mm, 188.0000 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(163.6191 mm, 116.9924 mm): Footprint C112
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(110.0000 mm, 214.0000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(98.3427 mm, 105.4718 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(126.0000 mm, 197.0000 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(99.0000 mm, 97.3700 mm): Footprint MK3
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(114.8915 mm, 222.4774 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(144.0000 mm, 196.0000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(143.8862 mm, 192.4721 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(187.2191 mm, 124.8923 mm): Footprint C113
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(148.0000 mm, 196.0000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(194.8000 mm, 139.6700 mm): Footprint MK14
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(111.2151 mm, 199.2273 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(169.8191 mm, 81.4924 mm): Footprint C109
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(125.6139 mm, 210.0913 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(166.1093 mm, 104.0532 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(87.5376 mm, 108.2557 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(85.1000 mm, 54.7700 mm): Footprint MK2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(118.8509 mm, 222.5796 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(124.9628 mm, 214.6249 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(158.6191 mm, 168.4923 mm): Footprint C116
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(151.0000 mm, 189.0000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(128.2918 mm, 207.6879 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_SMD'.
+    Local override; Severity: warning
+    @(157.0000 mm, 194.0000 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(138.0000 mm, 192.0000 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(127.0000 mm, 188.0000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(118.0000 mm, 203.0000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(91.2843 mm, 100.5282 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Audio'.
+    Local override; Severity: warning
+    @(84.8000 mm, 74.1700 mm): Footprint MK1
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_SMD'.
+    Local override; Severity: warning
+    @(157.0000 mm, 202.0000 mm): Footprint SW2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(117.4191 mm, 159.8923 mm): Footprint C108
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(156.6191 mm, 147.7923 mm): Footprint C115
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(82.4191 mm, 127.3923 mm): Footprint C106
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(92.9047 mm, 111.6017 mm): Footprint C13
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(98.0000 mm, 234.0000 mm): Line on Edge.Cuts
+    @(130.8000 mm, 234.5000 mm): Line on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(98.0000 mm, 234.0000 mm): Line on Edge.Cuts
+    @(149.2000 mm, 234.5000 mm): Line on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

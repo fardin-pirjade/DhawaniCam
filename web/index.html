@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DhwaniCam Beamforming Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: instrument panel. Live scope on the left, controls and readouts on the right, notes below. Single dark theme by choice. */
+  color-scheme: dark;
+  --ink:#0e1420; --panel:#151d2c; --panel-2:#1c2638; --line:#2a3750;
+  --text:#e8edf5; --muted:#93a1b8; --amber:#f5a524; --cyan:#5cc8e0; --bad:#ff7b72;
+  --display:"Chakra Petch","Trebuchet MS",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font:400 15px/1.5 var(--body);padding:20px 16px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+h1{font:600 28px/1.1 var(--display);margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber)}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.tag{font:500 12px var(--mono);color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:3px 8px;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+.scope{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+canvas#view{width:100%;height:auto;aspect-ratio:3/2;border-radius:6px;display:block;touch-action:none;cursor:grab;background:#1b2330}
+.hint{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.card h2{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{background:transparent;color:var(--text);border:0;border-right:1px solid var(--line);padding:8px 4px;font:500 13px var(--body);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--amber);color:#1a1204;font-weight:600}
+.seg button:focus-visible,input:focus-visible,.x:focus-visible,.add:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+label.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;color:var(--muted)}
+label.row output{font:500 13px var(--mono);color:var(--text)}
+label.row input{grid-column:1/-1;width:100%;accent-color:var(--amber)}
+.src{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%}
+.src input{width:100%;accent-color:var(--amber)}
+.src output{font:500 12px var(--mono);min-width:5ch;text-align:right}
+.x,.add{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:6px;cursor:pointer;font:500 13px var(--body)}
+.x{width:26px;height:26px;line-height:1}
+.add{padding:7px 10px}
+.add:disabled{opacity:.4;cursor:default}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat b{display:block;font:500 19px var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.arr{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+canvas#arr{width:110px;height:110px}
+.arr p{margin:0;font-size:13px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.notes .card p{margin:0;color:var(--muted);font-size:14px}
+.notes .card strong{color:var(--text)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+table{border-collapse:collapse;font:400 13px var(--mono);width:100%}
+td{padding:3px 0;border-bottom:1px solid var(--line)} td:last-child{text-align:right;color:var(--text)} td:first-child{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Dhwani<span>Cam</span> Beamforming Lab</h1>
+      <p class="sub">A 16-microphone acoustic camera that shows where sound comes from. Drag the sound sources and watch the array find them.</p>
+    </div>
+    <span class="tag">SIMULATION · hardware designed, not yet built</span>
+  </header>
+
+  <div class="main">
+    <section class="scope" aria-label="Acoustic image">
+      <canvas id="view" width="960" height="640"></canvas>
+      <div class="hint"><span>Drag a marker to move a source. Double-click empty space to add one.</span><span id="perf"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <h2>Algorithm</h2>
+        <div class="seg" id="algo" role="group" aria-label="Algorithm">
+          <button data-v="das" aria-pressed="false">Delay+sum</button>
+          <button data-v="mvdr" aria-pressed="false">MVDR</button>
+          <button data-v="clean" aria-pressed="true">CLEAN-SC</button>
+        </div>
+        <h2>Frequency band</h2>
+        <div class="seg" id="band" role="group" aria-label="Frequency band">
+          <button data-v="2,4" aria-pressed="false">2–4 kHz</button>
+          <button data-v="4,8" aria-pressed="false">4–8</button>
+          <button data-v="8,14" aria-pressed="false">8–14</button>
+          <button data-v="2,14" aria-pressed="true">All</button>
+        </div>
+        <h2>Microphone layout</h2>
+        <div class="seg" id="geom" role="group" aria-label="Microphone layout">
+          <button data-v="opt" aria-pressed="true">Optimised</button>
+          <button data-v="grid" aria-pressed="false">4×4 grid</button>
+          <button data-v="ring" aria-pressed="false">Ring</button>
+        </div>
+        <label class="row" for="noise">Background noise at each mic <output id="noiseo"></output>
+          <input id="noise" type="range" min="20" max="70" value="30"></label>
+        <label class="row" for="dr">Display range <output id="dro"></output>
+          <input id="dr" type="range" min="6" max="25" value="12"></label>
+      </div>
+
+      <div class="card">
+        <h2>Sound sources</h2>
+        <div id="srcs" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="add" id="add">Add a source</button>
+      </div>
+
+      <div class="card">
+        <h2>Readout</h2>
+        <div class="stats">
+          <div class="stat"><b id="s-err">–</b><span>error, loudest source</span></div>
+          <div class="stat"><b id="s-spot">–</b><span>blur spot at 1 m</span></div>
+          <div class="stat"><b id="s-lam">–</b><span>wavelength</span></div>
+          <div class="stat"><b id="s-pk">–</b><span>peak level</span></div>
+        </div>
+        <div class="arr"><canvas id="arr" width="220" height="220"></canvas>
+          <p id="arrtxt"></p></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="notes">
+    <div class="card"><h2>What to try</h2>
+      <p>Switch the layout to <strong>4×4 grid</strong> in the 8–14 kHz band with delay-and-sum. Ghost sources appear: these are grating lobes, the reason the real board uses an irregular layout.</p></div>
+    <div class="card"><h2>Why three algorithms</h2>
+      <p><strong>Delay-and-sum</strong> is robust but blurry at low frequency. <strong>MVDR</strong> sharpens the image when noise is low. <strong>CLEAN-SC</strong> removes each source's sidelobes one by one and gives the cleanest picture.</p></div>
+    <div class="card"><h2>The designed hardware</h2>
+      <table>
+        <tr><td>Microphones</td><td>16 × SPH0641LU4H-1 (PDM)</td></tr>
+        <tr><td>PDM to TDM</td><td>2 × ADAU7118</td></tr>
+        <tr><td>Controller</td><td>ESP32-S3, Wi-Fi stream</td></tr>
+        <tr><td>Sample rate</td><td>31.25 kHz, 16 ch, synchronous</td></tr>
+        <tr><td>Aperture</td><td>144 mm</td></tr>
+      </table></div>
+  </div>
+
+  <footer>This page runs the same beamforming maths as the project's Python simulation, in your browser, for sources 1 m in front of the array. The electronics, PCB, firmware and enclosure are designed and simulation-validated. The hardware has not been fabricated or measured yet. Designed by Fardin Pirjade.</footer>
+</div>
+
+<script>
+"use strict";
+const C = 343, Z = 1.0, NM = 16, HX = 0.75, HY = 0.5;
+const OPT = [[-0.0345, -0.0564], [-0.0157, -0.0447], [0.0235, -0.0326], [0.0255, -0.0533], [0.0648, -0.0289], [0.0541, -0.0097], [0.0305, -0.0018], [0.0367, 0.0337], [0.0578, 0.0359], [0.0071, 0.061], [-0.0063, 0.0446], [-0.0452, 0.0366], [-0.0449, 0.056], [-0.031, 0.0134], [-0.0507, -0.0122], [-0.0703, -0.0048]];
+const GEOMS = {
+  opt: OPT,
+  grid: Array.from({length:16}, (_, i) => [((i % 4) - 1.5) * 0.040, (Math.floor(i / 4) - 1.5) * 0.040]),
+  ring: Array.from({length:16}, (_, i) => [0.075 * Math.cos(i * Math.PI / 8), 0.075 * Math.sin(i * Math.PI / 8)]),
+};
+const COLORS = ["#7ee787", "#5cc8e0", "#ff9bce", "#d2a8ff"];
+const state = {
+  algo: "clean", band: [2000, 14000], geom: "opt", noise: 30, dr: 12,
+  srcs: [{x: 0.28, y: 0.125, L: 62, name: "Air leak"}, {x: -0.24, y: -0.23, L: 56, name: "Motor bearing"}],
+  drag: -1, dirty: true, fine: true,
+};
+const $ = id => document.getElementById(id);
+const view = $("view"), ctx = view.getContext("2d");
+
+/* ---------- steering vectors, cached per (layout, band, grid resolution) ---------- */
+const cache = new Map();
+function freqsFor(band) { const K = 5, f = []; for (let k = 0; k < K; k++) f.push(band[0] * Math.pow(band[1] / band[0], (k + 0.5) / K)); return f; }
+function steer(mics, px, py, f, re, im, o) {           // transfer point -> mics, referenced to array centre
+  const k = 2 * Math.PI * f / C, d0 = Math.hypot(px, py, Z);
+  for (let i = 0; i < NM; i++) {
+    const d = Math.hypot(px - mics[i][0], py - mics[i][1], Z), a = d0 / d, ph = -k * (d - d0);
+    re[o + i] = a * Math.cos(ph); im[o + i] = a * Math.sin(ph);
+  }
+}
+function grid(fine) {
+  const gw = fine ? 96 : 48, gh = fine ? 64 : 32, key = state.geom + state.band + gw;
+  if (cache.has(key)) return cache.get(key);
+  const mics = GEOMS[state.geom], fs = freqsFor(state.band), G = gw * gh, set = {gw, gh, G, fs, Ar: [], Ai: [], n2: []};
+  for (const f of fs) {
+    const re = new Float64Array(G * NM), im = new Float64Array(G * NM), n2 = new Float64Array(G);
+    for (let g = 0; g < G; g++) {
+      const px = -HX + (g % gw + 0.5) * 2 * HX / gw, py = -HY + (Math.floor(g / gw) + 0.5) * 2 * HY / gh;
+      steer(mics, px, py, f, re, im, g * NM);
+      let s = 0; for (let i = 0; i < NM; i++) s += re[g * NM + i] ** 2 + im[g * NM + i] ** 2; n2[g] = s;
+    }
+    set.Ar.push(re); set.Ai.push(im); set.n2.push(n2);
+  }
+  if (cache.size > 24) cache.clear();
+  cache.set(key, set); return set;
+}
+
+/* ---------- cross-spectral matrix C = sum_s P_s a a^H + sigma^2 I  (units: p0^2) ---------- */
+function csm(f) {
+  const mics = GEOMS[state.geom], Cr = new Float64Array(256), Ci = new Float64Array(256), ar = new Float64Array(16), ai = new Float64Array(16);
+  for (const s of state.srcs) {
+    const P = Math.pow(10, s.L / 10); steer(mics, s.x, s.y, f, ar, ai, 0);
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
+      Cr[i * 16 + j] += P * (ar[i] * ar[j] + ai[i] * ai[j]); Ci[i * 16 + j] += P * (ai[i] * ar[j] - ar[i] * ai[j]);
+    }
+  }
+  const n = Math.pow(10, state.noise / 10); for (let i = 0; i < 16; i++) Cr[i * 17] += n;
+  return [Cr, Ci];
+}
+function quad(Mr, Mi, re, im, o) {                    // real part of a^H M a for the 16-vector at offset o
+  let acc = 0;
+  for (let i = 0; i < 16; i++) {
+    let yr = 0, yi = 0; const r = i * 16;
+    for (let j = 0; j < 16; j++) { const br = re[o + j], bi = im[o + j]; yr += Mr[r + j] * br - Mi[r + j] * bi; yi += Mr[r + j] * bi + Mi[r + j] * br; }
+    acc += re[o + i] * yr + im[o + i] * yi;
+  }
+  return acc;
+}
+function invert(Ar, Ai) {                             // complex Gauss-Jordan, 16x16
+  const n = 16, a = new Float64Array(Ar), b = new Float64Array(Ai), xr = new Float64Array(256), xi = new Float64Array(256);
+  for (let i = 0; i < n; i++) xr[i * 17] = 1;
+  for (let c = 0; c < n; c++) {
+    let p = c, best = 0;
+    for (let r = c; r < n; r++) { const m = a[r * n + c] ** 2 + b[r * n + c] ** 2; if (m > best) { best = m; p = r; } }
+    if (p !== c) for (let k = 0; k < n; k++) for (const M of [a, b, xr, xi]) { const t = M[c * n + k]; M[c * n + k] = M[p * n + k]; M[p * n + k] = t; }
+    const pr = a[c * n + c], pi = b[c * n + c], d = pr * pr + pi * pi, ir = pr / d, ii = -pi / d;
+    for (let k = 0; k < n; k++) {
+      let t = a[c * n + k] * ir - b[c * n + k] * ii; b[c * n + k] = a[c * n + k] * ii + b[c * n + k] * ir; a[c * n + k] = t;
+      t = xr[c * n + k] * ir - xi[c * n + k] * ii; xi[c * n + k] = xr[c * n + k] * ii + xi[c * n + k] * ir; xr[c * n + k] = t;
+    }
+    for (let r = 0; r < n; r++) if (r !== c) {
+      const fr = a[r * n + c], fi = b[r * n + c]; if (fr === 0 && fi === 0) continue;
+      for (let k = 0; k < n; k++) {
+        a[r * n + k] -= fr * a[c * n + k] - fi * b[c * n + k]; b[r * n + k] -= fr * b[c * n + k] + fi * a[c * n + k];
+        xr[r * n + k] -= fr * xr[c * n + k] - fi * xi[c * n + k]; xi[r * n + k] -= fr * xi[c * n + k] + fi * xr[c * n + k];
+      }
+    }
+  }
+  return [xr, xi];
+}
+
+/* ---------- the three beamformers ---------- */
+function mapDAS(S, k, Cr, Ci, out) { const re = S.Ar[k], im = S.Ai[k], n2 = S.n2[k]; for (let g = 0; g < S.G; g++) out[g] += quad(Cr, Ci, re, im, g * 16) / (n2[g] * n2[g]); }
+function mapMVDR(S, k, Cr, Ci, out) {
+  let tr = 0; for (let i = 0; i < 16; i++) tr += Cr[i * 17];
+  const L = new Float64Array(Cr); for (let i = 0; i < 16; i++) L[i * 17] += 0.01 * tr / 16;        // diagonal loading
+  const [Xr, Xi] = invert(L, Ci), re = S.Ar[k], im = S.Ai[k];
+  for (let g = 0; g < S.G; g++) out[g] += 1 / Math.max(quad(Xr, Xi, re, im, g * 16), 1e-30);
+}
+function mapCLEAN(S, k, Cr, Ci, out) {
+  const Dr = new Float64Array(Cr), Di = new Float64Array(Ci), re = S.Ar[k], im = S.Ai[k], n2 = S.n2[k], hr = new Float64Array(16), hi = new Float64Array(16);
+  const norm = () => { let s = 0; for (let i = 0; i < 256; i++) s += Dr[i] * Dr[i] + Di[i] * Di[i]; return s; };
+  let last = norm();
+  for (let it = 0; it < 14; it++) {
+    let j = 0, pm = -1;
+    for (let g = 0; g < S.G; g++) { const b = quad(Dr, Di, re, im, g * 16) / (n2[g] * n2[g]); if (b > pm) { pm = b; j = g; } }
+    if (pm <= 0) break;
+    for (let i = 0; i < 16; i++) {                      // h = D w_j / pmax, with w = a / |a|^2
+      let yr = 0, yi = 0; for (let q = 0; q < 16; q++) { const br = re[j * 16 + q], bi = im[j * 16 + q]; yr += Dr[i * 16 + q] * br - Di[i * 16 + q] * bi; yi += Dr[i * 16 + q] * bi + Di[i * 16 + q] * br; }
+      hr[i] = yr / (n2[j] * pm); hi[i] = yi / (n2[j] * pm);
+    }
+    const phi = 0.7, save = [new Float64Array(Dr), new Float64Array(Di)];
+    for (let i = 0; i < 16; i++) for (let q = 0; q < 16; q++) { Dr[i * 16 + q] -= phi * pm * (hr[i] * hr[q] + hi[i] * hi[q]); Di[i * 16 + q] -= phi * pm * (hi[i] * hr[q] - hr[i] * hi[q]); }
+    const now = norm(); if (now >= last) { Dr.set(save[0]); Di.set(save[1]); break; }
+    last = now; out[j] += phi * pm;
+  }
+}
+function blur(m, gw, gh, sig) {                       // separable Gaussian scaled so a single pixel keeps its value
+  const r = Math.ceil(sig * 3), w = []; for (let i = -r; i <= r; i++) w.push(Math.exp(-i * i / (2 * sig * sig)));
+  const t = new Float64Array(m.length), o = new Float64Array(m.length);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { let s = 0; for (let i = -r; i <= r; i++) { const xx = x + i; if (xx >= 0 && xx < gw) s += m[y * gw + xx] * w[i + r]; } t[y * gw + x] = s; }
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { let s = 0; for (let i = -r; i <= r; i++) { const yy = y + i; if (yy >= 0 && yy < gh) s += t[yy * gw + x] * w[i + r]; } o[y * gw + x] = s; }
+  return o;
+}
+
+/* ---------- drawing ---------- */
+const LUT = (() => {                                   // inferno-like ramp
+  const st = [[0, 0, 0, 4], [.25, 87, 16, 110], [.5, 188, 55, 84], [.75, 249, 142, 9], [1, 252, 255, 164]], lut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) { const t = i / 255; let k = 0; while (k < st.length - 2 && t > st[k + 1][0]) k++; const a = st[k], b = st[k + 1], u = (t - a[0]) / (b[0] - a[0]); for (let c = 0; c < 3; c++) lut[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * u; }
+  return lut;
+})();
+const heat = document.createElement("canvas");
+const X = x => (x + HX) / (2 * HX) * view.width, Y = y => (HY - y) / (2 * HY) * view.height;
+function scene() {
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(X(x), Y(y + h), w / (2 * HX) * view.width, h / (2 * HY) * view.height); };
+  const circ = (x, y, rad, c, s) => { ctx.beginPath(); ctx.arc(X(x), Y(y), rad / (2 * HX) * view.width, 0, 7); if (c) { ctx.fillStyle = c; ctx.fill(); } if (s) { ctx.strokeStyle = s; ctx.lineWidth = 2; ctx.stroke(); } };
+  r(-HX, -HY, 1.5, 1, "#1b2330"); r(-HX, -HY, 1.5, .12, "#141a24");
+  r(-HX, .10, 1.5, .05, "#5d6b7c"); r(.26, -.38, .045, .50, "#5d6b7c");
+  for (const xj of [-.45, -.05, .28]) r(xj - .012, .085, .024, .08, "#8b98a8");
+  r(-.42, -.36, .36, .26, "#3b4a5e"); r(-.46, -.40, .44, .04, "#2b3440");
+  circ(-.24, -.23, .085, "#2a3646", "#8b98a8"); circ(-.24, -.23, .018, "#8b98a8");
+  r(.45, -.30, .2, .3, "#31405a"); ["#7ee787", "#f5a524", "#ff7b72"].forEach((c, k) => circ(.50 + .05 * k, -.06, .012, c));
+}
+function render() {
+  const t0 = performance.now(), S = grid(state.fine), m = new Float64Array(S.G);
+  S.fs.forEach((f, k) => { const [Cr, Ci] = csm(f); ({das: mapDAS, mvdr: mapMVDR, clean: mapCLEAN})[state.algo](S, k, Cr, Ci, m); });
+  for (let g = 0; g < S.G; g++) m[g] /= S.fs.length;
+  const d = state.algo === "clean" ? blur(m, S.gw, S.gh, S.gw / 48) : m;
+  let pk = 0, pj = 0; for (let g = 0; g < S.G; g++) if (d[g] > pk) { pk = d[g]; pj = g; }
+  const pkdB = 10 * Math.log10(pk), img = new ImageData(S.gw, S.gh);
+  for (let g = 0; g < S.G; g++) {
+    const t = Math.max(0, Math.min(1, (10 * Math.log10(Math.max(d[g], 1e-12)) - (pkdB - state.dr)) / state.dr)), q = Math.round(t * 255) * 3;
+    const o = ((S.gh - 1 - Math.floor(g / S.gw)) * S.gw + g % S.gw) * 4;
+    img.data[o] = LUT[q]; img.data[o + 1] = LUT[q + 1]; img.data[o + 2] = LUT[q + 2]; img.data[o + 3] = Math.pow(t, .7) * 225;
+  }
+  heat.width = S.gw; heat.height = S.gh; heat.getContext("2d").putImageData(img, 0, 0);
+  scene(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(heat, 0, 0, view.width, view.height);
+  const px = -HX + (pj % S.gw + .5) * 2 * HX / S.gw, py = -HY + (Math.floor(pj / S.gw) + .5) * 2 * HY / S.gh;
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(px) - 12, Y(py)); ctx.lineTo(X(px) + 12, Y(py)); ctx.moveTo(X(px), Y(py) - 12); ctx.lineTo(X(px), Y(py) + 12); ctx.stroke();
+  state.srcs.forEach((s, i) => {
+    ctx.beginPath(); ctx.arc(X(s.x), Y(s.y), 15, 0, 7); ctx.strokeStyle = COLORS[i]; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = "600 15px 'IBM Plex Sans',sans-serif"; ctx.fillStyle = COLORS[i]; ctx.fillText(s.name, X(s.x) + 20, Y(s.y) - 14);
+  });
+  const loud = state.srcs.reduce((a, b) => (b.L > a.L ? b : a), state.srcs[0]);
+  const fc = Math.sqrt(state.band[0] * state.band[1]), mics = GEOMS[state.geom], D = 2 * Math.max(...mics.map(p => Math.hypot(p[0], p[1])));
+  $("s-err").textContent = loud ? (Math.hypot(px - loud.x, py - loud.y) * 1000).toFixed(0) + " mm" : "–";
+  $("s-spot").textContent = (1.02 * C / fc / D * Z * 100).toFixed(0) + " cm";
+  $("s-lam").textContent = (C / fc * 1000).toFixed(0) + " mm";
+  $("s-pk").textContent = state.srcs.length ? pkdB.toFixed(0) + " dB" : "–";
+  $("perf").textContent = `${S.gw}×${S.gh} scan points · ${S.fs.length} frequencies · ${(performance.now() - t0).toFixed(0)} ms`;
+}
+function drawArr() {
+  const c = $("arr"), g = c.getContext("2d"), m = GEOMS[state.geom], s = c.width / 0.19;
+  g.clearRect(0, 0, c.width, c.height); g.strokeStyle = "#2a3750"; g.lineWidth = 2; g.beginPath(); g.arc(c.width / 2, c.height / 2, 0.082 * s, 0, 7); g.stroke();
+  g.setLineDash([4, 4]); g.beginPath(); g.arc(c.width / 2, c.height / 2, 0.008 * s, 0, 7); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#f5a524"; for (const p of m) { g.beginPath(); g.arc(c.width / 2 + p[0] * s, c.height / 2 - p[1] * s, 5, 0, 7); g.fill(); }
+  $("arrtxt").textContent = {opt: "Optimised irregular layout, as on the designed PCB. Dashed circle is the camera.", grid: "Regular 40 mm grid. Simple to draw, but it aliases above about 4 kHz.", ring: "16 mics on a 75 mm ring. Sharp centre spot, strong rings around it."}[state.geom];
+}
+
+/* ---------- controls ---------- */
+function seg(id, key, parse) {
+  $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    for (const x of $(id).children) x.setAttribute("aria-pressed", x === b); state[key] = parse(b.dataset.v); if (key === "geom") drawArr(); kick(); });
+}
+seg("algo", "algo", v => v); seg("band", "band", v => v.split(",").map(x => +x * 1000)); seg("geom", "geom", v => v);
+function slider(id, key, unit) { const el = $(id), o = $(id + "o"), f = () => { state[key] = +el.value; o.textContent = el.value + unit; kick(); }; el.addEventListener("input", f); f(); }
+function srcUI() {
+  const box = $("srcs"); box.innerHTML = "";
+  state.srcs.forEach((s, i) => {
+    const row = document.createElement("div"); row.className = "src";
+    row.innerHTML = `<span class="dot" style="background:${COLORS[i]}"></span><input id="lvl${i}" type="range" min="40" max="80" value="${s.L}" aria-label="${s.name} level"><output>${s.L} dB</output><button class="x" aria-label="Remove ${s.name}">×</button>`;
+    row.querySelector("input").addEventListener("input", e => { s.L = +e.target.value; row.querySelector("output").textContent = s.L + " dB"; kick(); });
+    row.querySelector("button").addEventListener("click", () => { state.srcs.splice(i, 1); srcUI(); kick(); });
+    box.appendChild(row);
+  });
+  $("add").disabled = state.srcs.length >= 4;
+}
+function addSrc(x, y) { if (state.srcs.length >= 4) return; state.srcs.push({x, y, L: 58, name: "Source " + (state.srcs.length + 1)}); srcUI(); kick(); }
+$("add").addEventListener("click", () => addSrc((Math.random() - .5) * 1.1, (Math.random() - .5) * .7));
+const world = e => { const r = view.getBoundingClientRect(); return [((e.clientX - r.left) / r.width * 2 - 1) * HX, (1 - (e.clientY - r.top) / r.height * 2) * HY]; };
+view.addEventListener("pointerdown", e => { const [x, y] = world(e); let best = -1, bd = 0.07;
+  state.srcs.forEach((s, i) => { const d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = i; } });
+  if (best >= 0) { state.drag = best; state.fine = false; view.setPointerCapture(e.pointerId); view.style.cursor = "grabbing"; } });
+view.addEventListener("pointermove", e => { if (state.drag < 0) return; const [x, y] = world(e), s = state.srcs[state.drag];
+  s.x = Math.max(-HX + .03, Math.min(HX - .03, x)); s.y = Math.max(-HY + .03, Math.min(HY - .03, y)); kick(); });
+const drop = () => { if (state.drag >= 0) { state.drag = -1; state.fine = true; view.style.cursor = "grab"; kick(); } };
+view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
+view.addEventListener("dblclick", e => { const [x, y] = world(e); addSrc(x, y); });
+function kick() { if (!state.dirty) { state.dirty = true; requestAnimationFrame(() => { state.dirty = false; render(); }); } }
+slider("noise", "noise", " dB"); slider("dr", "dr", " dB"); srcUI(); drawArr(); state.dirty = false; render();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
+</script>
+</body>
+</html>
